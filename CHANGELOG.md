@@ -3,6 +3,15 @@
 Every figure quoted here has a run behind it. Where a number moved because the
 measurement improved rather than the skill did, that is stated.
 
+## 1.1.1 — 2026-12-15
+
+Docs and manifests only. No skill change, no new run.
+
+The headline is now **+80.0pp on `ic-smoke-denominator`**, the one signal task that
+discriminates, instead of the **+26.7pp** mean. The mean is `(80 + 0 + 0) / 3`, and two of its
+inputs sit at 100% in both arms. nullbench suppresses that average when run on this suite; this
+repo was still printing it. README, `eval/RESULTS.md` and both manifests changed together.
+
 ## 1.1.0 — 2026-08-31
 
 Skill version `0.2.0`.

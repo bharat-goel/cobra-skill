@@ -187,7 +187,7 @@ Almost no skills repository publishes evidence that its skills help. Writing a c
 
 | Measure | Result | Method |
 |---|---|---|
-| **Content effect** | **+26.7pp** | Paired evaluation, n=10, averaged over three signal tasks |
+| **Content effect** | **+80.0pp** on 1 of 3 signal tasks (10% → 90%) | Paired evaluation, n=10 per arm. The other two sit at 100% in both arms, so no average is claimed |
 | **Trigger recall** | **83%** (15/18) | Does the description actually fire on prompts it targets? |
 | **False fires** | **3/39** | Includes five near-miss prompts that name a measure but ask for config or tooling |
 
@@ -199,7 +199,7 @@ Three defects were found and fixed while building the harness, each caught only 
 - **Two verifier false negatives**, both of which scored a *better* answer wrong.
 - **n=3 was not trustworthy.** One task swung 100 percentage points between n=3 and n=10 on luck alone.
 - **A batch that died mid-run still printed a number.** When the API session limit killed 83 of 100 runs, the harness counted every dead run as a failed answer and reported a tidy **-13.3pp**. Runs that produce no reply are now excluded, cells below 80% graded report `n/a`, and a voided batch prints no average and exits non-zero.
-- **The verifiers themselves were gameable, and the published number was inflated.** Two signal tasks were graded by substring match, and one of them passed every treatment run on the single word *"weaken"* — a word `SKILL.md` supplies verbatim. Control replies that correctly diagnosed the real bug scored 0% for not using it. Both tasks were rewritten as blind rubric judgements that refuse credit for vocabulary, and the headline fell from +40.0pp to **+26.7pp**. Full account in [`eval/RESULTS.md`](eval/RESULTS.md).
+- **The verifiers themselves were gameable, and the published number was inflated.** Two signal tasks were graded by substring match, and one of them passed every treatment run on the single word *"weaken"* — a word `SKILL.md` supplies verbatim. Control replies that correctly diagnosed the real bug scored 0% for not using it. Both tasks were rewritten as blind rubric judgements that refuse credit for vocabulary, and the average fell from +40.0pp to +26.7pp. That average was later dropped as the headline too: two of its three tasks sit at ceiling in both arms, so it said more about the suite than the skill. Full account in [`eval/RESULTS.md`](eval/RESULTS.md).
 
 Which is, of course, the same lesson the skill is about: the measure is not the goal, and you only find out by looking underneath it.
 
