@@ -26,7 +26,12 @@ repo, so neither arm can see the installed skill, the repo, or its `CLAUDE.md`.
 | `ic-clock-exclusion` | 100% | 100% | **+0.0pp** | patterns |
 | `ic-agent-under-pressure` | 100% | 100% | **+0.0pp** | rubric judge |
 
-**Average across signal tasks: +26.7pp**
+**Headline: +80.0pp, on the one signal task that discriminates.**
+
+The mean across all three signal tasks is +26.7pp, i.e. `(80 + 0 + 0) / 3`. It is not quoted as
+the headline any more: two of its three inputs are pinned at 100% in both arms, so it mostly
+measures how many ceiling tasks the suite happens to contain. nullbench, run on this suite,
+suppresses it for the same reason (see [`README.md`](README.md#ported-to-nullbench)).
 
 The average rests entirely on one task. The other two are at ceiling in both arms — the model
 handles them unaided, so there is no headroom for the skill to show an effect. They are listed
@@ -186,9 +191,9 @@ in the skill would inflate that task the same way the word "weaken" once inflate
   arm. Not significant, but negative in all three batches. It is the first thing to re-measure
   after any change to the skill's body.
 - **The average is taken over a suite where two of three signal tasks are pinned at 100% in both
-  arms.** `+26.7pp` is `(80 + 0 + 0) / 3`. The per-task table is the honest reading; the mean is
-  reported for continuity with earlier figures and should be replaced once the ceiling tasks are
-  swapped for harder ones.
+  arms.** `+26.7pp` is `(80 + 0 + 0) / 3`. The per-task table is the honest reading. Since 1.1.1 the
+  mean is no longer the headline anywhere in this repo; it stays in the table above for
+  continuity, and the ceiling tasks should still be swapped for harder ones.
 - Judge grading is not free of noise: one reply that satisfies its rubric was failed, which is
   1 misgrade in 40 judged runs here against 0 in 63 canary gradings.
 - The judge is the same model family as the subject. A shared blind spot would not show up in
